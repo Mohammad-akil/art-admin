@@ -621,7 +621,7 @@ const Home = () => {
               );
               alert("✅ JSON copied to clipboard!");
             }}
-            className="absolute top-3 right-3 bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded shadow"
+            className="absolute top-3 right-3 bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1 rounded shadow z-100"
           >
             Copy
           </button>
