@@ -1,7 +1,8 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import ReactJson from "react-json-view";
+import dynamic from "next/dynamic";
 
+const ReactJson = dynamic(() => import("react-json-view"), { ssr: false });
 const Home = () => {
   const [titleName, setTitleName] = useState("Home");
   const [imageName, setImageName] = useState("test image");
