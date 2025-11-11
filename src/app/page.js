@@ -1,5 +1,6 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import ReactJson from "react-json-view";
 
 const Home = () => {
   const [titleName, setTitleName] = useState("Home");
@@ -402,96 +403,6 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Layer Advanced Settings */}
-          <div className="mt-4">
-            <p className="text-black font-semibold mb-2">Layer Settings</p>
-
-            {layer.map((_, i) => (
-              <div
-                key={i}
-                className="flex flex-col border border-gray-300 p-3 mb-3 rounded-lg bg-gray-50"
-              >
-                <p className="text-black font-medium mb-2">Layer {i + 1}</p>
-
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {/* Brush Size */}
-                  <div className="flex flex-col">
-                    <label className="text-black text-xs mb-1">
-                      Brush Size
-                    </label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={brushSize[i]}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value);
-                        setBrushSize((prev) =>
-                          prev.map((v, idx) => (idx === i ? val : v))
-                        );
-                      }}
-                      className="text-black border border-gray-400 rounded px-2 py-1 w-full"
-                    />
-                  </div>
-
-                  {/* Zoom Factor */}
-                  <div className="flex flex-col">
-                    <label className="text-black text-xs mb-1">
-                      Zoom Factor
-                    </label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={zoomFactor[i]}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value);
-                        setZoomFactor((prev) =>
-                          prev.map((v, idx) => (idx === i ? val : v))
-                        );
-                      }}
-                      className="text-black border border-gray-400 rounded px-2 py-1 w-full"
-                    />
-                  </div>
-
-                  {/* iPad Zoom Factor */}
-                  <div className="flex flex-col">
-                    <label className="text-black text-xs mb-1">iPad Zoom</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={iPadZoomFactor[i]}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value);
-                        setIPadZoomFactor((prev) =>
-                          prev.map((v, idx) => (idx === i ? val : v))
-                        );
-                      }}
-                      className="text-black border border-gray-400 rounded px-2 py-1 w-full"
-                    />
-                  </div>
-
-                  {/* Content Scale Factor */}
-                  <div className="flex flex-col">
-                    <label className="text-black text-xs mb-1">
-                      Scale Factor
-                    </label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={contentScaleFactor[i]}
-                      onChange={(e) => {
-                        const val = parseFloat(e.target.value);
-                        setContentScaleFactor((prev) =>
-                          prev.map((v, idx) => (idx === i ? val : v))
-                        );
-                      }}
-                      className="text-black border border-gray-400 rounded px-2 py-1 w-full"
-                    />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
           {/* Filled Shape */}
           <div className="mt-2">
             <label className="text-black block mb-1">
@@ -701,7 +612,7 @@ const Home = () => {
         </div>
 
         {/* JSON Output */}
-        <div className="border border-black flex-1 p-4 bg-gray-100 rounded overflow-auto relative">
+        <div className="border border-black flex-1 p-4 bg-white rounded overflow-auto relative flex flex-col">
           {/* Copy Button */}
           <button
             onClick={() => {
@@ -715,9 +626,25 @@ const Home = () => {
             Copy
           </button>
 
-          <pre className="text-black text-sm  whitespace-pre-wrap break-words">
-            {JSON.stringify(formattedJson, null, 2)}
-          </pre>
+          <div className="flex-1 overflow-auto">
+            <ReactJson
+              src={formattedJson}
+              name={false}
+              theme="rjv-default" // ✅ Light mode theme
+              iconStyle="circle"
+              collapsed={1}
+              displayDataTypes={false}
+              displayObjectSize={false}
+              style={{
+                backgroundColor: "transparent", // matches parent bg
+                fontSize: "14px",
+                fontFamily: "monospace",
+                flex: 1,
+                height: "100%",
+                width: "100%",
+              }}
+            />
+          </div>
         </div>
       </div>
     </div>
